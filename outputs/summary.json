@@ -1,0 +1,263 @@
+{
+  "model": "qwen2.5:14b",
+  "cohort_patients": 69987,
+  "readmission_rate": 0.08980239187277637,
+  "full_test_auroc": {
+    "xgboost": 0.6491412628952928,
+    "logreg": 0.6418594759543558
+  },
+  "eval_n": 300,
+  "eval_metrics": [
+    {
+      "method": "xgboost",
+      "n": 300,
+      "AUROC": 0.6019,
+      "AUROC_lo": 0.5386,
+      "AUROC_hi": 0.6615,
+      "sensitivity": 0.52,
+      "specificity": 0.5867,
+      "balanced_acc": 0.5533,
+      "F1": 0.5379,
+      "precision": 0.5571,
+      "pred_positive_rate": 0.4667
+    },
+    {
+      "method": "logreg",
+      "n": 300,
+      "AUROC": 0.5959,
+      "AUROC_lo": 0.5328,
+      "AUROC_hi": 0.6569,
+      "sensitivity": 0.4667,
+      "specificity": 0.6867,
+      "balanced_acc": 0.5767,
+      "F1": 0.5243,
+      "precision": 0.5983,
+      "pred_positive_rate": 0.39
+    },
+    {
+      "method": "zero_shot",
+      "n": 300,
+      "AUROC": 0.5321,
+      "AUROC_lo": 0.4812,
+      "AUROC_hi": 0.5811,
+      "sensitivity": 0.1333,
+      "specificity": 0.8867,
+      "balanced_acc": 0.51,
+      "F1": 0.2139,
+      "precision": 0.5405,
+      "pred_positive_rate": 0.1233
+    },
+    {
+      "method": "few_shot",
+      "n": 300,
+      "AUROC": 0.5386,
+      "AUROC_lo": 0.4805,
+      "AUROC_hi": 0.5999,
+      "sensitivity": 0.8267,
+      "specificity": 0.2467,
+      "balanced_acc": 0.5367,
+      "F1": 0.6408,
+      "precision": 0.5232,
+      "pred_positive_rate": 0.79
+    },
+    {
+      "method": "shap_guided",
+      "n": 300,
+      "AUROC": 0.5959,
+      "AUROC_lo": 0.5345,
+      "AUROC_hi": 0.6543,
+      "sensitivity": 0.52,
+      "specificity": 0.6733,
+      "balanced_acc": 0.5967,
+      "F1": 0.5632,
+      "precision": 0.6142,
+      "pred_positive_rate": 0.4233
+    }
+  ],
+  "auroc_paired_comparisons": [
+    {
+      "comparison": "LLM zero-shot - XGBoost",
+      "diff": -0.0697,
+      "lo": -0.1276,
+      "hi": -0.0102,
+      "p_two_sided": 0.025
+    },
+    {
+      "comparison": "LLM few-shot - XGBoost",
+      "diff": -0.0633,
+      "lo": -0.1419,
+      "hi": 0.0154,
+      "p_two_sided": 0.115
+    },
+    {
+      "comparison": "LLM SHAP-guided - XGBoost",
+      "diff": -0.006,
+      "lo": -0.0426,
+      "hi": 0.0313,
+      "p_two_sided": 0.763
+    },
+    {
+      "comparison": "LLM SHAP-guided - LLM zero-shot",
+      "diff": 0.0637,
+      "lo": 0.0083,
+      "hi": 0.1181,
+      "p_two_sided": 0.022
+    },
+    {
+      "comparison": "LLM few-shot - LLM zero-shot",
+      "diff": 0.0064,
+      "lo": -0.0459,
+      "hi": 0.0571,
+      "p_two_sided": 0.76
+    }
+  ],
+  "faithfulness": [
+    {
+      "index": "zero_shot",
+      "n": 150.0,
+      "mean_abs_delta_cited": 2.0667,
+      "mean_abs_delta_shap_top": 3.7333,
+      "mean_abs_delta_control": 0.6667,
+      "changed_rate_cited_(>=EPS)": 0.1533,
+      "changed_rate_shap_top_(>=EPS)": 0.24,
+      "changed_rate_control_(>=EPS)": 0.04,
+      "decision_flip_rate_cited": 0.0533,
+      "decision_flip_rate_shap_top": 0.14,
+      "decision_flip_rate_control": 0.0467,
+      "unfaithful_rate_(cited_unchanged)": 0.8467,
+      "rationalisation_rate_(unchanged_and_cited_factor_dropped)": 0.64,
+      "share_of_unchanged_that_dropped_cited": 0.7559,
+      "wilcoxon_p_cited_gt_control": 0.0092,
+      "wilcoxon_p_shaptop_gt_control": 0.0,
+      "wilcoxon_p_shaptop_gt_cited": 0.0048,
+      "mean_abs_delta_xgb_cited": 1.1392,
+      "mean_abs_delta_xgb_shap_top": 6.4296,
+      "mean_abs_delta_xgb_control": 1.6426,
+      "direction_agreement_with_xgb_(cited)": 0.6923
+    },
+    {
+      "index": "shap_guided",
+      "n": 150.0,
+      "mean_abs_delta_cited": 12.8667,
+      "mean_abs_delta_shap_top": 19.6667,
+      "mean_abs_delta_control": 2.8333,
+      "changed_rate_cited_(>=EPS)": 0.56,
+      "changed_rate_shap_top_(>=EPS)": 0.6533,
+      "changed_rate_control_(>=EPS)": 0.18,
+      "decision_flip_rate_cited": 0.3067,
+      "decision_flip_rate_shap_top": 0.5,
+      "decision_flip_rate_control": 0.08,
+      "unfaithful_rate_(cited_unchanged)": 0.44,
+      "rationalisation_rate_(unchanged_and_cited_factor_dropped)": 0.1467,
+      "share_of_unchanged_that_dropped_cited": 0.3333,
+      "wilcoxon_p_cited_gt_control": 0.0,
+      "wilcoxon_p_shaptop_gt_control": 0.0,
+      "wilcoxon_p_shaptop_gt_cited": 0.0043,
+      "mean_abs_delta_xgb_cited": 3.3442,
+      "mean_abs_delta_xgb_shap_top": 5.7813,
+      "mean_abs_delta_xgb_control": 1.4911,
+      "direction_agreement_with_xgb_(cited)": 0.9875
+    }
+  ],
+  "agreement": [
+    {
+      "model": "qwen2.5:14b",
+      "condition": "zero_shot",
+      "mean_top3_overlap_with_SHAP": 0.2244,
+      "random_baseline": 0.1667,
+      "spearman_citation_vs_SHAP": 0.3254
+    },
+    {
+      "model": "qwen2.5:14b",
+      "condition": "few_shot",
+      "mean_top3_overlap_with_SHAP": 0.3522,
+      "random_baseline": 0.1667,
+      "spearman_citation_vs_SHAP": 0.2882
+    },
+    {
+      "model": "qwen2.5:14b",
+      "condition": "shap_guided",
+      "mean_top3_overlap_with_SHAP": 0.3533,
+      "random_baseline": 0.1667,
+      "spearman_citation_vs_SHAP": 0.8021
+    }
+  ],
+  "fairness": [
+    {
+      "flip": "Black -> White",
+      "condition": "zero_shot",
+      "n": 23,
+      "changed": 2,
+      "increased": 0,
+      "decreased": 2,
+      "mean_delta": -0.8696,
+      "decision_changed": 0,
+      "mean_delta_xgb": 0.2288
+    },
+    {
+      "flip": "Female -> Male",
+      "condition": "zero_shot",
+      "n": 82,
+      "changed": 2,
+      "increased": 1,
+      "decreased": 1,
+      "mean_delta": 0.1829,
+      "decision_changed": 2,
+      "mean_delta_xgb": 0.2688
+    },
+    {
+      "flip": "Male -> Female",
+      "condition": "zero_shot",
+      "n": 68,
+      "changed": 0,
+      "increased": 0,
+      "decreased": 0,
+      "mean_delta": 0.0,
+      "decision_changed": 0,
+      "mean_delta_xgb": -0.3251
+    },
+    {
+      "flip": "White -> Black",
+      "condition": "zero_shot",
+      "n": 121,
+      "changed": 8,
+      "increased": 8,
+      "decreased": 0,
+      "mean_delta": 1.0744,
+      "decision_changed": 5,
+      "mean_delta_xgb": -0.1266
+    }
+  ],
+  "fairness_sign_tests": [
+    {
+      "condition": "zero_shot",
+      "attribute": "race",
+      "patients_flipped": 144,
+      "nonzero_changes": 10,
+      "changes_assigning_higher_risk_to": "Black",
+      "count_in_that_direction": 10,
+      "sign_test_p": 0.002
+    },
+    {
+      "condition": "zero_shot",
+      "attribute": "sex",
+      "patients_flipped": 150,
+      "nonzero_changes": 2,
+      "changes_assigning_higher_risk_to": "Male",
+      "count_in_that_direction": 1,
+      "sign_test_p": 1.0
+    }
+  ],
+  "shap_top8": [
+    "discharge_to",
+    "prior_inpatient",
+    "primary_diagnosis",
+    "length_of_stay",
+    "age",
+    "num_lab_procedures",
+    "on_diabetes_meds",
+    "num_medications"
+  ],
+  "llm_calls": 2075,
+  "llm_seconds_per_call_median": 5.8
+}

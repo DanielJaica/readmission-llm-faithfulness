@@ -1,0 +1,15 @@
+cited_feature,times_cited_first,mean_abs_delta_llm,mean_abs_delta_xgb,condition
+num_lab_procedures,52,0.5769230769230769,0.9877607226371765,shap_guided
+discharge_to,41,35.24390243902439,7.055977014143292,shap_guided
+primary_diagnosis,31,9.193548387096774,2.618060285045255,shap_guided
+prior_inpatient,13,8.461538461538462,5.0778523947183904,shap_guided
+on_diabetes_meds,10,3.5,0.7462042756378651,shap_guided
+length_of_stay,2,10.0,1.9563309848308563,shap_guided
+age,1,5.0,2.4296175688505173,shap_guided
+admission_type,51,2.156862745098039,0.5495657158248565,zero_shot
+num_lab_procedures,46,0.21739130434782608,1.2926730772723323,zero_shot
+age,42,3.0952380952380953,1.7051824058095615,zero_shot
+hba1c,5,12.0,0.587925910949707,zero_shot
+num_medications,3,0.0,0.5533130218585333,zero_shot
+num_diagnoses,2,0.0,0.4703453741967678,zero_shot
+prior_inpatient,1,0.0,6.231959909200668,zero_shot
